@@ -29,7 +29,7 @@ onAuthStateChanged(auth, (user) => {
   const page = path.split("/").pop();
 
   if (user) {
-    if (page === 'signin.html' || page === 'signup.html' || page === 'index.html' || page === '') {
+    if (page === 'index.html' || page === 'signup.html' || page === 'index.html' || page === '') {
       window.location.href = 'dashboard.html';
     }
     if (page === 'dashboard.html') loadTasks(user.uid);
