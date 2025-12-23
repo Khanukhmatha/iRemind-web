@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IRemind - Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header class="header-dashboard">
+    <div class="header-brand">
+      <img src="public/Icon.jpg" alt="IRemind Logo" class="logo">
+    </div>
+
+    <div class="header-actions">
+      <nav class="nav-links">
+        <a href="dashboard.html" class="active">Home</a>
+        <a href="calendar.html">My Calendar</a>
+      </nav>
+      <a href="profile.html" class="profile-link">
+        <img src="public/profile.png" alt="Profile" class="profile-avatar">
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container dashboard-page">
+    <!-- Judul + tombol Add Task (kanan atas) -->
+    <div class="dashboard-top-row">
+      <div class="text-group-left">
+        <h1 class="dashboard-title">Task Dashboard</h1>
+        <p class="dashboard-subtext">
+          Manage your tasks efficiently and stay organized.
+        </p>
+      </div>
+
+      <button class="primary-btn" onclick="window.location.href='add-task.html'">
+        Add Task
+      </button>
+    </div>
+
+    <h2 class="section-title">Upcoming Tasks</h2>
+
+    <!-- LIST TASK (diisi dari Firebase lewat script.js) -->
+    <div id="task-list-render" class="task-list-container">
+      <!-- Kartu tugas akan dirender di sini -->
+    </div>
+
+    <!-- EMPTY STATE (kalau belum ada tugas) -->
+    <div id="empty-state" class="empty-state-container" style="display: none;">
+      <img src="public/empty-task.jpg" alt="No tasks illustration" class="empty-image">
+      <p class="empty-title">No tasks yet</p>
+      <p class="empty-text">Get started by adding new task.</p>
+      <button class="primary-btn" onclick="window.location.href='add-task.html'">
+        Add Task
+      </button>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="privacyp.html">Privacy Policy</a>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

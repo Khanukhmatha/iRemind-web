@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IRemind - Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="header header-dashboard">
+    <div class="header-brand">
+      <img src="public/Icon.jpg" alt="IRemind Logo" class="logo">
+    </div>
+
+    <div class="header-actions">
+      <nav class="nav-links">
+        <a href="dashboard.html" class="active">Home</a>
+        <a href="calendar.html">My Calendar</a>
+      </nav>
+      <a href="profile.html" class="profile-link">
+        <img src="public/profile.png" alt="Profile" class="profile-avatar">
+      </a>
+    </div>
+  </header>
+
+  <main class="container dashboard-page">
+    
+    <div class="text-group-left">
+      <h1 class="dashboard-title">Task Dashboard</h1>
+      <p class="dashboard-subtext">
+        Manage your tasks efficiently and stay organized.
+      </p>
+      
+      <h2 class="section-title">Upcoming Tasks</h2>
+    </div>
+
+    <div class="empty-state-container">
+      <img src="public/empty-task.jpg" alt="No tasks illustration" class="empty-image">
+      
+      <p class="empty-title">No tasks yet</p>
+      <p class="empty-text">Get started by adding new task.</p>
+      
+      <button class="primary-btn" onclick="window.location.href='add-task.html'">
+        Add Task
+      </button>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="privacyp.html">Privacy Policy</a>
+  </footer>
+</body>
+</html>

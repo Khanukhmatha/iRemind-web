@@ -1,0 +1,937 @@
+/* ===== GLOBAL ===== */
+body {
+  background: #fff;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 32px 35px 0 32px;
+}
+
+.logo {
+  height: 48px;
+  width: auto;
+}
+
+.container {
+  max-width: 400px;
+  width: 100%;
+  margin: 0 auto;
+  margin-top: 48px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+h1 {
+  font-size: 2.1rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+  margin-top: 0;
+}
+
+.subtext {
+  color: #54aaf8;
+  margin-bottom: 22px;
+  font-size: 1rem;
+}
+
+/* ===== FORM AUTH (SIGN IN / SIGN UP) ===== */
+
+.signup-btn {
+  background: #ececec;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 10px;
+  font-size: 1rem;
+  color: #222;
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.input {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  border: none;
+  background: #eceef0;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.forgot {
+  margin-bottom: 10px;
+}
+
+.forgot a {
+  color: #54aaf8;
+  font-size: .97rem;
+  text-decoration: none;
+}
+
+.signin-btn,
+form button[type="submit"] {
+  width: 100%;
+  padding: 14px;
+  background: #32a6ff;
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  font-size: 1.07rem;
+  font-weight: 500;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.signin-btn:hover,
+form button[type="submit"]:hover {
+  background: #227acc;
+}
+
+.google-btn {
+  width: 100%;
+  padding: 11px;
+  margin-bottom: 12px;
+  background: #fff;
+  border: 1.5px solid #ddd;
+  border-radius: 25px;
+  font-size: 1.07rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: border 0.2s;
+}
+
+.google-btn:hover {
+  border: 1.5px solid #32a6ff;
+}
+
+.google-icon {
+  height: 18px;
+  width: 18px;
+}
+
+.register-link {
+  width: 100%;
+  text-align: right;
+  font-size: .98rem;
+  margin-top: 4px;
+  color: #54aaf8;
+}
+
+.register-link a {
+  color: #32a6ff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* ===== FOOTER ===== */
+
+.footer {
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  padding: 40px 0 18px 0;
+  font-size: 1rem;
+  color: #54aaf8;
+  background: #fff;
+  margin-top: auto;
+}
+
+.footer a {
+  color: #54aaf8;
+  text-decoration: none;
+  padding: 0 14px;
+}
+
+/* ===== DASHBOARD / HOME ===== */
+/* ===== LAYOUT DASHBOARD ===== */
+/* ===== HEADER DASHBOARD (FINAL FIX) ===== */
+
+/* 1. Wadah Utama Header (Kiri vs Kanan) */
+.header-dashboard {
+  display: flex;
+  justify-content: space-between; /* Logo mentok kiri, Sisanya mentok kanan */
+  align-items: center;            /* Pastikan vertikal rata tengah */
+  padding: 16px 48px;
+  background-color: #fff;
+  border-bottom: 1px solid #eee;
+  width: 100%;
+  box-sizing: border-box;         /* Agar padding tidak melebarkan layar */
+}
+
+/* 2. Logo */
+.header-brand .logo {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+/* 3. Group Kanan (Menu + Profil) -> INI KUNCINYA */
+.header-actions {
+  display: flex;       /* Wajib Flex agar sejajar */
+  align-items: center; /* Rata tengah vertikal */
+  gap: 32px;           /* Jarak antara Teks Menu dan Foto Profil */
+}
+
+/* 4. Menu Navigasi (Home, Calendar) */
+.nav-links {
+  display: flex;       /* Agar Home dan Calendar sejajar */
+  gap: 24px;           /* Jarak antar teks */
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: #000;
+}
+
+.nav-links a.active {
+  font-weight: 700;
+  color: #000;
+}
+
+/* 5. Foto Profil (Kecil & Bulat) */
+.profile-avatar {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+}
+.dashboard-page {
+  max-width: 1045px; /* Lebar sesuai Figma */
+  width: 90%;
+  margin: 40px auto;
+  display: flex;
+  flex-direction: column;
+  /* KUNCI 1: Default semua rata kiri (untuk judul) */
+  align-items: flex-start; 
+  min-height: 60vh; /* Agar footer tidak naik terlalu tinggi */
+}
+
+/* Bagian Teks Kiri */
+.text-group-left {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.dashboard-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #000;
+}
+
+.dashboard-subtext {
+  color: #555;
+  margin-bottom: 40px; /* Jarak ke Upcoming Tasks */
+  font-size: 1rem;
+}
+
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #000;
+}
+
+/* ===== EMPTY STATE (BAGIAN TENGAH) ===== */
+
+.empty-state-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  /* KUNCI 2: Khusus bagian ini isinya rata tengah */
+  align-items: center; 
+  margin-top: 10px;
+}
+
+.empty-image {
+  /* KUNCI 3: Membatasi lebar gambar agar tidak raksasa */
+  width: 400px; 
+  max-width: 100%; /* Agar responsif di HP */
+  height: auto;
+  margin-bottom: 24px;
+  object-fit: contain;
+}
+
+.empty-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  color: #000;
+}
+
+.empty-text {
+  color: #777;
+  font-size: 0.95rem;
+  margin-bottom: 24px;
+}
+
+/* Tombol Biru */
+.primary-btn {
+  background-color: #32a6ff; /* Warna biru Figma */
+  color: white;
+  border: none;
+  padding: 12px 48px;
+  border-radius: 8px; /* Border radius kotak tumpul */
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.primary-btn:hover {
+  background-color: #227acc;
+}/* ===== TAMBAHAN UTILS ===== */
+.input-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+textarea.input {
+  font-family: inherit;
+  resize: vertical;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== PROFILE PAGE ===== */
+.profile-header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.profile-big-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin-bottom: 16px;
+  object-fit: cover;
+}
+
+.logout-btn {
+  color: #ff4d4d;
+  border-color: #ff4d4d;
+}
+
+.logout-btn:hover {
+  background: #fff5f5;
+  border-color: #ff0000;
+}
+
+/* ===== CALENDAR GRID ===== */
+.calendar-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+.day-name {
+  text-align: center;
+  font-weight: bold;
+  color: #777;
+  padding: 10px 0;
+}
+
+.date-cell {
+  background: #f9f9f9;
+  border-radius: 8px;
+  min-height: 80px;
+  padding: 8px;
+  font-size: 0.95rem;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.date-cell:hover {
+  background: #ececec;
+}
+
+.date-cell.faded {
+  color: #ccc;
+  background: #fff;
+}
+
+.date-cell.today {
+  border: 2px solid #32a6ff;
+  font-weight: bold;
+  color: #32a6ff;
+}
+
+.date-cell.has-task::after {
+  content: '';
+  display: block;
+  width: 6px;
+  height: 6px;
+  background: #32a6ff;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ===== PERBAIKAN UKURAN GAMBAR (Wajib Ada) ===== */
+
+/* 1. Kunci Ukuran Foto Profil agar Kecil & Bulat */
+.profile-avatar {
+  width: 45px !important;  /* Pakai !important biar maksa kecil */
+  height: 45px !important;
+  border-radius: 50%;      /* Biar bulat */
+  object-fit: cover;       /* Biar gambar muka tidak gepeng */
+  display: block;
+}
+
+/* 2. Kunci Ukuran Gambar Ilustrasi (Empty State) */
+.empty-image {
+  width: 300px;           /* Lebar maksimal ilustrasi */
+  max-width: 100%;        /* Agar aman di layar HP */
+  height: auto;
+  margin-bottom: 24px;
+}
+
+/* 3. Pastikan Header Rapi (Kiri - Kanan) */
+.header-dashboard {
+  display: flex;
+  justify-content: space-between; /* Logo kiri, Menu kanan */
+  align-items: center;
+  padding: 16px 48px;
+  background-color: #fff;
+  border-bottom: 1px solid #eee; /* Garis tipis di bawah header */
+}
+
+/* Hilangkan garis bawah pada link menu */
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  margin-right: 20px;
+  font-family: sans-serif; /* Pakai font yang bagus */
+}
+
+/* ===== KALENDER STYLE (FIGMA STYLE) ===== */
+
+.calendar-top {
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.calendar-wrapper {
+  background: #fff;
+  width: 100%;
+  border-radius: 0;
+}
+
+/* Navigasi Bulan (Januari < >) */
+.calendar-nav-header {
+  display: flex;
+  align-items: center;
+  gap: 16px; /* Jarak antara panah dan teks */
+  margin-bottom: 24px;
+}
+
+.calendar-nav-header .current-date {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0;
+  color: #000;
+  min-width: 150px; /* Supaya panah tidak goyang saat ganti nama bulan */
+  text-align: center;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #333;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.nav-btn:hover {
+  background: #f0f0f0;
+}
+
+/* Grid Kalender */
+.calendar-box {
+  width: 100%;
+}
+
+.calendar-box ul {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.calendar-box .weeks li {
+  font-weight: 500;
+  color: #888;
+  font-size: 0.9rem;
+}
+
+/* Mengatur 7 kolom rata */
+.calendar-box ul li {
+  width: calc(100% / 7); /* Bagi 7 kolom presisi */
+  height: 90px; /* Tinggi kotak */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Angka di kiri atas */
+  padding: 12px;
+  box-sizing: border-box;
+  border-bottom: 1px solid #eee; /* Garis grid bawah */
+  border-right: 1px solid #eee;  /* Garis grid kanan */
+  font-size: 1rem;
+  color: #333;
+  position: relative;
+}
+
+/* Garis kiri dan atas untuk wrapper agar kotak utuh */
+.days {
+  border-top: 1px solid #eee;
+  border-left: 1px solid #eee;
+}
+.weeks {
+  margin-bottom: 8px !important;
+}
+.weeks li {
+  text-align: center; /* Nama hari rata tengah */
+  height: auto !important;
+  border: none !important; /* Header tidak perlu garis */
+}
+
+/* Tanggal Tidak Aktif (Bulan lalu/depan) */
+.days li.inactive {
+  color: #ccc;
+}
+
+/* Tanggal Hari Ini (Lingkaran Biru) */
+.days li.active {
+  color: #32a6ff;
+  font-weight: 700;
+}
+
+.days li.active::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 32px;
+  height: 32px;
+  border: 2px solid #32a6ff; /* Lingkaran biru outline */
+  border-radius: 50%;
+}
+
+/* Hover Efek pada Tanggal */
+.days li:hover {
+  background: #f9f9f9;
+  cursor: pointer;
+}
+
+/* ===== UPDATE STYLE MENU AKUN (Icon SVG) ===== */
+
+.account-menu-container {
+  width: 100%;
+  max-width: 600px; 
+  display: flex;
+  flex-direction: column;
+  gap: 0; /* Rapat seperti list */
+  border-top: 1px solid #eee; /* Garis pembatas atas */
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+  padding: 24px 10px; /* Spasi yang lega */
+  background-color: #fff; 
+  border-bottom: 1px solid #eee; 
+  text-decoration: none;
+  color: #000; /* Warna teks hitam */
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.menu-item:hover {
+  background-color: #f8f8f8;
+}
+
+/* Mengatur ukuran icon SVG */
+.menu-icon-svg {
+  width: 20px;
+  height: 20px;
+  color: #333; /* Warna icon abu gelap */
+  transition: color 0.2s;
+}
+
+.menu-item:hover .menu-icon-svg {
+  color: #000; /* Hitam pekat saat hover */
+}
+
+.logout-item:hover {
+  color: #ff4d4d;
+}
+
+.logout-item:hover .menu-icon-svg {
+  color: #ff4d4d; /* Icon jadi merah kalau logout */
+}
+
+/* ===== TAMBAHAN UTK FOTO DI HALAMAN EDIT ===== */
+.camera-icon-overlay {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  background: #32a6ff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+}
+
+/* ===== PERBAIKAN FINAL (MENU & EDIT PROFILE) ===== */
+
+/* 1. KUNCI HALAMAN EDIT PROFILE (Supaya Sejajar Kiri-Kanan) */
+.profile-wrapper {
+  display: flex;       /* Wajib Flexbox */
+  flex-direction: row; /* Wajib Baris (Samping-sampingan) */
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 48px;
+  width: 100%;
+}
+
+.profile-form {
+  flex: 1; /* Form mengambil sisa ruang yang ada */
+  max-width: none; /* Biarkan memanjang */
+}
+
+/* Container Foto di Kanan */
+.profile-photo-section {
+  flex: 0 0 200px; /* Kunci lebar kolom foto fix 200px (Gak boleh melar) */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 24px; /* Sedikit turun biar sejajar input pertama */
+}
+
+/* GAMBAR PROFIL BESAR (Kunci Ukurannya!) */
+.big-profile-img {
+  width: 120px !important;  /* Paksa lebar 120px */
+  height: 120px !important; /* Paksa tinggi 120px */
+  border-radius: 50%;
+  object-fit: cover;
+  background: #eee;
+  border: 1px solid #ccc;   /* Tambah border tipis biar rapi */
+}
+
+.photo-container {
+  position: relative;
+  width: 120px; /* Samakan dengan gambar */
+  height: 120px;
+  margin-bottom: 12px;
+}
+
+/* Ikon Kamera Biru */
+.camera-icon-overlay {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: #32a6ff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+  cursor: pointer;
+}
+
+
+/* 2. KUNCI MENU ACCOUNT (Supaya Ikon Mentok Kanan) */
+.account-menu-container {
+  width: 100%;
+  max-width: 800px; /* Lebarkan sedikit container utamanya */
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #eee;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between; /* INI KUNCINYA: Teks Kiri, Ikon Kanan */
+  align-items: center;
+  padding: 24px 16px; /* Padding atas-bawah lega */
+  width: 100%;        /* Pastikan elemen ambil lebar penuh */
+  box-sizing: border-box; /* Agar padding gak bikin lebar offside */
+  border-bottom: 1px solid #eee;
+  text-decoration: none;
+  color: #000;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.menu-item:hover {
+  background-color: #f9f9f9;
+}
+
+/* Ukuran Icon SVG di Menu */
+.menu-icon-svg {
+  width: 20px;
+  height: 20px;
+  color: #999; /* Abu-abu soft kyk Figma */
+}
+
+.menu-item:hover .menu-icon-svg {
+  color: #32a6ff; /* Biru pas dihover */
+}
+
+/* ===== PERBAIKAN FINAL LAYOUT EDIT PROFILE ===== */
+
+/* 1. Wrapper Utama: Paksa jadi Baris (Row) */
+.profile-wrapper {
+  display: flex !important; /* Tanda seru untuk memastikan flex aktif */
+  flex-direction: row;      /* Arah horizontal */
+  justify-content: space-between; /* Jarak di antara keduanya */
+  align-items: flex-start;  /* Rata atas */
+  gap: 50px;                /* Jarak kosong di tengah */
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* 2. Kolom Kiri (Form): Mengambil sisa ruang */
+.profile-form {
+  flex: 1; /* Ambil ruang sebanyak mungkin */
+}
+
+/* 3. Kolom Kanan (Section Foto): Lebar tetap dan rata tengah */
+.profile-photo-section {
+  flex: 0 0 180px; /* Kunci lebarnya di 180px, jangan melar/menyusut */
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Agar foto dan teks "Edit Photo" rata tengah */
+  text-align: center;
+}
+
+/* 4. Wadah Foto & Ikon Kamera */
+.photo-container {
+  position: relative; /* Agar ikon kamera bisa diposisikan absolut di dalamnya */
+  width: 120px;
+  height: 120px;
+  margin-bottom: 16px;
+}
+
+/* 5. Gambar Profil Besar */
+.big-profile-img {
+  width: 120px !important;
+  height: 120px !important;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fff; /* Border putih seperti di Figma */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* Sedikit bayangan biar timbul */
+}
+
+/* 6. Ikon Kamera Biru */
+.camera-icon-overlay {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: #32a6ff;
+  width: 36px; /* Sedikit lebih besar */
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #fff; /* Border putih agar kontras dengan foto */
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.camera-icon-overlay:hover {
+  transform: scale(1.1); /* Efek membesar sedikit saat disorot */
+}
+
+.edit-photo-text {
+  font-weight: 600;
+  color: #32a6ff;
+  cursor: pointer;
+}
+
+/* Responsif untuk HP (Layar kecil di bawah 768px) */
+@media (max-width: 768px) {
+  .profile-wrapper {
+    flex-direction: column-reverse; /* Foto pindah ke atas, Form di bawah */
+    align-items: center;
+  }
+  .profile-photo-section {
+    margin-bottom: 30px;
+  }
+}
+
+/* ===== UPDATE FORM STYLE (MIRIP FIGMA) ===== */
+
+.task-form-wrapper {
+  width: 100%;
+  max-width: 700px; /* Lebar disesuaikan */
+}
+
+/* Style Input Figma (Abu-abu Soft) */
+.input {
+  background-color: #F3F4F6; /* Warna abu muda */
+  border: 1px solid transparent; /* Tanpa border tajam */
+  color: #333;
+  font-size: 0.95rem;
+  padding: 14px 16px;
+  border-radius: 8px;
+  width: 100%;
+  box-sizing: border-box; /* Agar padding ga bikin lebar offside */
+  transition: all 0.2s;
+}
+
+.input:focus {
+  background-color: #fff;
+  border: 1px solid #32a6ff;
+  outline: none;
+}
+
+/* Wrapper untuk Input + Icon */
+.input-icon-wrapper {
+  position: relative;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.input-icon-svg {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #777;
+  pointer-events: none; /* Supaya klik tembus ke input */
+}
+
+/* Pastikan Select juga punya style yg sama */
+select.input {
+  appearance: none; /* Hilangkan panah bawaan browser */
+  cursor: pointer;
+}
+
+/* ===== FOOTER TOMBOL (Kanan Bawah) ===== */
+
+.form-footer-actions {
+  display: flex;
+  justify-content: space-between; /* Delete di kiri, Sisanya di kanan */
+  align-items: center;
+  margin-top: 40px;
+  padding-top: 20px;
+}
+
+.right-buttons {
+  display: flex;
+  gap: 12px; /* Jarak antar tombol Cancel dan Save */
+}
+
+/* Tombol Cancel (Abu-abu) */
+.cancel-btn {
+  background-color: #E5E7EB;
+  color: #374151;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 0.2s;
+}
+
+.cancel-btn:hover {
+  background-color: #d1d5db;
+}
+
+/* Tombol Save (Biru Kecil) */
+.save-small-btn {
+  padding: 10px 32px; /* Ukuran lebih kecil dari tombol login */
+  font-size: 0.95rem;
+  border-radius: 20px;
+  margin: 0; /* Reset margin lama */
+}
+
+/* Tombol Delete (Teks Merah Saja - Lebih Bersih) */
+.delete-text-btn {
+  background: none;
+  border: none;
+  color: #EF4444;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.95rem;
+  padding: 0;
+}
+
+.delete-text-btn:hover {
+  text-decoration: underline;
+}

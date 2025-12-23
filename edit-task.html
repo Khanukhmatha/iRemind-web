@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IRemind - Edit Task</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header-dashboard">
+    <div class="header-brand">
+      <img src="public/Icon.jpg" alt="IRemind Logo" class="logo">
+    </div>
+    <div class="header-actions">
+      <nav class="nav-links">
+        <a href="dashboard.html">Home</a>
+        <a href="calendar.html">My Calendar</a>
+      </nav>
+      <a href="profile.html" class="profile-link">
+        <img src="public/profile.png" alt="Profile" class="profile-avatar">
+      </a>
+    </div>
+  </header>
+
+  <main class="container dashboard-page">
+    <div class="profile-title-section">
+      <h1 class="dashboard-title">Edit Task</h1>
+      <p class="dashboard-subtext">Update your task details below.</p>
+    </div>
+
+    <div class="task-form-wrapper">
+      <form class="profile-form task-form-full" onsubmit="event.preventDefault();">
+        
+        <label class="input-label">Task Title</label>
+        <input type="text" id="task-title" class="input" placeholder="Enter task title">
+
+        <label class="input-label">Description</label>
+        <textarea id="task-desc" class="input" rows="4" placeholder="Enter task details"></textarea>
+
+        <label class="input-label">Due Date</label>
+        <div class="input-icon-wrapper">
+          <input type="date" id="task-date" class="input">
+        </div>
+
+        <label class="input-label">Reminder Time</label>
+        <div class="input-icon-wrapper">
+          <input type="time" id="task-time" class="input">
+        </div>
+
+        <label class="input-label">Category</label>
+        <div class="input-icon-wrapper">
+          <select id="task-category" class="input">
+            <option value="Personal">Personal</option>
+            <option value="Work">Work</option>
+            <option value="School">School</option>
+          </select>
+        </div>
+
+        <div class="form-footer-actions">
+          <button type="button" class="delete-text-btn" onclick="handleDeleteTask()">
+            Delete Task
+          </button>
+
+          <div class="right-buttons">
+            <button type="button" class="cancel-btn" onclick="window.location.href='dashboard.html'">
+              Cancel
+            </button>
+            <button type="button" class="primary-btn save-small-btn" onclick="handleUpdateTask()">
+              Save Changes
+            </button>  
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </main>
+
+  <script type="module" src="script.js"></script> 
+</body>
+</html>
